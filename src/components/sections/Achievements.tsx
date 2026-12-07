@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { ACHIEVEMENTS, SECTIONS } from "@/lib/data";
+import { SECTIONS } from "@/lib/data";
+import { useContent } from "@/lib/ContentContext";
 import { prefersReducedMotion } from "@/lib/hooks";
 import TechLogo from "../ui/TechLogo";
 
@@ -27,6 +28,7 @@ function Counter({ value, run }: { value: number; run: boolean }) {
 }
 
 export default function Achievements() {
+  const { achievements: ACHIEVEMENTS } = useContent();
   const s = SECTIONS.meriter;
   const outerRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);

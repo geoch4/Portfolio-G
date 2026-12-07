@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
-import { PROFILE } from "@/lib/data";
+import { useContent } from "@/lib/ContentContext";
 import { scrollToTarget } from "@/lib/scroll";
 
 export default function Hero() {
+  const { profile: PROFILE } = useContent();
   preload("/hero/poster.webp", { as: "image", fetchPriority: "high" });
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);

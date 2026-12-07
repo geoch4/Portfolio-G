@@ -25,6 +25,24 @@ All text lives in **`src/lib/data.ts`**, and components only read from it. The s
 - **Résumé download:** `public/CV-Georgia-Chalkia.pdf` is printed from `cv/CV_Georgia_Developer_EN.html`. To update it, edit the HTML and run:
   `google-chrome --headless=new --no-pdf-header-footer --print-to-pdf=public/CV-Georgia-Chalkia.pdf cv/CV_Georgia_Developer_EN.html`
 
+## Admin (`/admin`)
+
+Eget adminläge bakom lösenord: nu och changelog, rekrytering med pitchsidor, bokning, trafik, CV, innehåll, build lab, leads, AI och kostnad, säkerhet, inställningar.
+
+**Kom igång på Vercel**
+
+1. Storage → skapa en Neon-databas och koppla den till projektet (sätter `DATABASE_URL`).
+2. Settings → Environment Variables → `ADMIN_PASSWORD` (minst 12 tecken).
+3. Deployments → Redeploy. Tabellerna skapas av sig själva.
+
+Valfritt: `ANTHROPIC_API_KEY` (AI-utkast) och `RESEND_API_KEY` (mejlnotiser). Se `.env.example`.
+
+**Lokalt:** lägg `ADMIN_PASSWORD=…` i `.env.local` och kör `npm run dev`. Databasen hamnar i `.data/`.
+
+**Glömt lösenordet?** Kör `delete from settings where key='pw'` i Neon, så gäller `ADMIN_PASSWORD` igen.
+
+Utan databas fungerar den publika sajten precis som förut, med texterna i `src/lib/data.ts`. Texter som sparas under Innehåll ersätter dem.
+
 ## Sections
 
 | # | Section | id | Component | Signature interaction |

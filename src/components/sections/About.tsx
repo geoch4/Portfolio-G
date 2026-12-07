@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { PROFILE, SECTIONS } from "@/lib/data";
+import { SECTIONS } from "@/lib/data";
+import { useContent } from "@/lib/ContentContext";
 import { prefersReducedMotion } from "@/lib/hooks";
 
 function Barcode({ seed }: { seed: string }) {
@@ -21,6 +22,7 @@ function Barcode({ seed }: { seed: string }) {
 }
 
 export default function About() {
+  const { profile: PROFILE } = useContent();
   const s = SECTIONS.om;
   const sectionRef = useRef<HTMLElement>(null);
   const rigRef = useRef<HTMLDivElement>(null);

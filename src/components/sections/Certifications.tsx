@@ -1,6 +1,9 @@
-import { CERTIFICATIONS, SECTIONS } from "@/lib/data";
+"use client";
+import { SECTIONS } from "@/lib/data";
+import { useContent } from "@/lib/ContentContext";
 
 export default function Certifications() {
+  const { certifications: CERTIFICATIONS } = useContent();
   const s = SECTIONS.certifieringar;
   return (
     <section id="certifieringar" className="section certs" aria-labelledby="cert-title">

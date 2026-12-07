@@ -1,11 +1,13 @@
 "use client";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { NAV, PROFILE } from "@/lib/data";
+import { NAV } from "@/lib/data";
+import { useContent } from "@/lib/ContentContext";
 import { lockScroll, scrollToTarget } from "@/lib/scroll";
 
 const useIso = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export default function Navigation() {
+  const { profile: PROFILE } = useContent();
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);

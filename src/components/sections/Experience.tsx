@@ -1,10 +1,12 @@
 "use client";
 import { useRef } from "react";
-import { PATH, SECTIONS } from "@/lib/data";
+import { SECTIONS } from "@/lib/data";
+import { useContent } from "@/lib/ContentContext";
 import { useScrollProgress } from "@/lib/hooks";
 import SectionHead from "../ui/SectionHead";
 
 export default function Experience() {
+  const { path: PATH } = useContent();
   const s = SECTIONS.erfarenhet;
   const listRef = useRef<HTMLOListElement>(null);
   const spineRef = useRef<HTMLDivElement>(null);

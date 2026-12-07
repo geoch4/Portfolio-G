@@ -1,6 +1,7 @@
 "use client";
 import { useMemo, useRef, useState } from "react";
 import { SECTIONS, SKILL_GROUPS, projectsForSkill } from "@/lib/data";
+import { useContent } from "@/lib/ContentContext";
 import { useInView } from "@/lib/hooks";
 import SectionHead from "../ui/SectionHead";
 import TechLogo, { isBrand } from "../ui/TechLogo";
@@ -8,6 +9,7 @@ import TechLogo, { isBrand } from "../ui/TechLogo";
 type Tile = { id: string; name: string; symbol: string; logo: string; family: string; short: string; n: number };
 
 export default function Skills() {
+  const { projects } = useContent();
   const s = SECTIONS.kompetenser;
   const tiles: Tile[] = useMemo(() => {
     let n = 0;
@@ -18,7 +20,7 @@ export default function Skills() {
   const gridRef = useRef<HTMLUListElement>(null);
   const inView = useInView(gridRef, { threshold: 0.12 });
   const active = tiles.find((t) => t.id === activeId)!;
-  const used = projectsForSkill(active.id);
+  const used = projectsForSkill(active.id, projects);
 
   return (
     <section id="kompetenser" className="section skills" aria-labelledby="kompetenser-title">

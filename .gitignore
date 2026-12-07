@@ -2,3 +2,7 @@ node_modules
 .next
 raw
 *.tsbuildinfo
+
+.env*
+!.env.example
+.data
