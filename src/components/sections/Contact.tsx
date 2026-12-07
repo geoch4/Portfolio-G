@@ -104,6 +104,7 @@ export function Footer() {
         <a href="#top" className="u-link" onClick={(e) => { e.preventDefault(); scrollToTarget("top"); }}>Till toppen ↑</a>
         {flags.live && <nav aria-label="Fler sidor" style={{ display: "flex", gap: 18 }}><Link className="u-link" href="/nu">Nu</Link><Link className="u-link" href="/integritet">Integritet</Link></nav>}
         <p className="mono">Byggd med Next.js</p>
+        <Link className="u-link" href="/admin" prefetch={false} rel="nofollow">Admin</Link>
     </footer>
   );
 }
