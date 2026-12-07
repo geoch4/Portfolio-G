@@ -1,6 +1,9 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
-import { PROFILE, SECTIONS } from "@/lib/data";
+import { SECTIONS } from "@/lib/data";
+import { useContent } from "@/lib/ContentContext";
+import ContactForm from "../public/ContactForm";
 import { scrollToTarget } from "@/lib/scroll";
 
 function Hop({ text, className }: { text: string; className?: string }) {
@@ -30,6 +33,7 @@ function Hop({ text, className }: { text: string; className?: string }) {
 }
 
 export default function Contact() {
+  const { profile: PROFILE, flags } = useContent();
   const s = SECTIONS.kontakt;
   const [copied, setCopied] = useState(false);
   const copy = async () => {
@@ -85,16 +89,20 @@ export default function Contact() {
             <li><span className="mono">LinkedIn</span><a className="u-link" href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer">Georgia Chalkia</a></li>
             <li><span className="mono">Plats</span><span>{PROFILE.location}</span></li>
           </ul>
+          {flags.contactForm && <ContactForm />}
+          {flags.booking && <p className="ct-book"><Link className="btn btn-primary" href="/boka">Boka ett samtal <span aria-hidden="true">→</span></Link></p>}
         </div>
       </section>
   );
 }
 
 export function Footer() {
+  const { profile: PROFILE, flags } = useContent();
   return (
     <footer className="ft wrap">
         <p>© {new Date().getFullYear()} {PROFILE.name}</p>
         <a href="#top" className="u-link" onClick={(e) => { e.preventDefault(); scrollToTarget("top"); }}>Till toppen ↑</a>
+        {flags.live && <nav aria-label="Fler sidor" style={{ display: "flex", gap: 18 }}><Link className="u-link" href="/nu">Nu</Link><Link className="u-link" href="/integritet">Integritet</Link></nav>}
         <p className="mono">Byggd med Next.js</p>
     </footer>
   );
@@ -127,6 +135,7 @@ const css = `
 .ct-links li{display:flex;flex-direction:column;gap:6px;min-width:0;overflow-wrap:anywhere}
 .ct-links .mono{font-size:11.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
 .ct-links a,.ct-links li>span:last-child{font-weight:500;justify-self:start;align-self:flex-start}
+.ct-book{margin:36px 0 0}
 .ft{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:24px;padding-bottom:28px;border-top:1px solid var(--line);font-size:13.5px;color:var(--ink-2)}
 .ft p{margin:0}
 .ft .mono{font-size:12px;color:var(--mute)}

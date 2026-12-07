@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { PROFILE, PROJECTS, SECTIONS, type Project } from "@/lib/data";
+import { SECTIONS, type Project } from "@/lib/data";
+import { useContent } from "@/lib/ContentContext";
 import SectionHead from "../ui/SectionHead";
 import TechLogo from "../ui/TechLogo";
 
@@ -55,6 +56,7 @@ function CrudUI() {
 const UIS: Record<Project["ui"], () => React.ReactElement> = { cpr: CprUI, referral: ReferralUI, crud: CrudUI };
 
 export default function Work() {
+  const { profile: PROFILE, projects: PROJECTS } = useContent();
   const s = SECTIONS.projekt;
   const [open, setOpen] = useState(0);
 

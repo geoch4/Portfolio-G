@@ -279,8 +279,8 @@ export const PROJECTS: Project[] = [
 ];
 
 /** Projects that use a given skill id (derived from PROJECTS). */
-export function projectsForSkill(id: string): string[] {
-  return PROJECTS.filter((p) => p.uses.includes(id)).map((p) => p.title);
+export function projectsForSkill(id: string, projects: Project[] = PROJECTS): string[] {
+  return projects.filter((p) => p.uses.includes(id)).map((p) => p.title);
 }
 
 export type TimelineStop = {
